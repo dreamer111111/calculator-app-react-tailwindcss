@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import ThemeSwitcher from "./components/ThemeSwitcher.jsx";
 import Display from "./components/Display.jsx";
 import Keypad from "./components/Keypad.jsx";
-import { useCalculator } from "./hooks/useCalculator";
+import { useCalculator } from "./hooks/UseCalculator.jsx";
 
 function App() {
   const [theme, setTheme] = useState("1");
@@ -11,10 +11,22 @@ function App() {
   useEffect(() => {
   const handleKeyDown = (e) => {
     const key = e.key;
-    if (!isNaN(key) || key === ".") handleAction(key);
-    if (key === "Enter" || key === "=") handleAction("=");
-    if (key === "Backspace") handleAction("DEL");
-    if (key === "Escape") handleAction("RESET");
+    if (/^[0-9]$/.test(key) || key === ".") {
+      handleAction(key);
+      return;
+    }
+    if (key === "Enter" || key === "=") {
+      handleAction("=");
+      return;
+    }
+    if (key === "Backspace") {
+      handleAction("DEL");
+      return;
+    }
+    if (key === "Escape") {
+      handleAction("RESET");
+      return;
+    }
     if (["+", "-", "/", "*"].includes(key)) {
       handleAction(key === "*" ? "x" : key);
     }

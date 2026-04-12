@@ -8,6 +8,8 @@ export function useCalculator() {
 
   // Helper function to perform the math
   const calculate = (cVal, pVal, operation) => {
+    if (cVal === "Error" || pVal === "Error") return "Error";
+
     const c = parseFloat(cVal);
     const p = parseFloat(pVal);
     if (isNaN(c) || isNaN(p)) return "0";
@@ -24,17 +26,24 @@ export function useCalculator() {
   const handleAction = (label) => {
     // 1. Handle Numbers and Decimals
     if (!isNaN(label) || label === ".") {
-      if (overwrite) {
-        setCurrent(label);
+      if (overwrite || current === "Error") {
+        setCurrent(label === "." ? "0." : label);
         setOverwrite(false);
         return;
       }
-      if (label === "." && current.includes(".")) return;
+
+      if (label === ".") {
+        if (current.includes(".")) return;
+        setCurrent(current + ".");
+        return;
+      }
+
       setCurrent(current === "0" ? label : current + label);
     }
 
     // 2. Handle Operators (+, -, x, /)
     else if (["+", "-", "x", "/"].includes(label)) {
+      if (current === "Error") return;
       if (current === "0" && prev === null) return;
 
       if (prev === null) {
@@ -42,10 +51,10 @@ export function useCalculator() {
         setOp(label);
         setOverwrite(true);
       } else {
-        // If chaining (e.g., 5 + 5 +), calculate the intermediate result
+        
         const result = calculate(current, prev, op);
         setPrev(result);
-        setCurrent(result); // Show result, but next typing overwrites it
+        setCurrent(result); 
         setOp(label);
         setOverwrite(true);
       }
@@ -53,7 +62,11 @@ export function useCalculator() {
 
     // 3. Handle Delete
     else if (label === "DEL") {
-      if (overwrite) return;
+      if (overwrite || current === "Error") {
+        setCurrent("0");
+        setOverwrite(false);
+        return;
+      }
       setCurrent(current.length > 1 ? current.slice(0, -1) : "0");
     }
 
@@ -67,7 +80,7 @@ export function useCalculator() {
 
     // 5. Handle Equals
     else if (label === "=") {
-      if (!op || prev === null) return;
+      if (!op || prev === null || current === "Error" || prev === "Error") return;
       const finalResult = calculate(current, prev, op);
       setCurrent(finalResult);
       setPrev(null);

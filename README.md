@@ -12,6 +12,14 @@ A precision-built, professional calculator application featuring a multi-theme i
 * **Responsive Design**: A fully fluid grid layout that transitions seamlessly from mobile screens to desktop monitors.
 * **Interactive UI**: Animated buttons with 3D "push" effects and responsive state transitions.
 
+## Screenshots
+[./design/screenshot.png]
+
+## Live Link
+
+Solution URL: [https://github.com/dreamer111111/calculator-app-react-tailwindcss]
+Live Site URL: []
+
 ## 🛠️ Technical Stack
 
 * **Framework**: [React](https://react.dev/) (Functional Components & Hooks)
