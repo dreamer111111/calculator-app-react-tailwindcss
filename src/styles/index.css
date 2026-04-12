@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-spartan: "League Spartan", sans-serif;
+
+  --color-main-bg: var(--main-bg);
+  --color-screen-bg: var(--screen-bg);
+  --color-keypad-bg: var(--keypad-bg);
+  --color-toggle-bg: var(--toggle-bg);
+
+  --color-key-num: var(--key-num-bg);
+  --color-key-num-shadow: var(--key-num-shadow);
+  --color-key-func: var(--key-func-bg);
+  --color-key-func-shadow: var(--key-func-shadow);
+  --color-key-accent: var(--key-accent-bg);
+  --color-key-accent-shadow: var(--key-accent-shadow);
+
+  --color-text-main: var(--text-main);
+  --color-text-num: var(--text-num);
+}
+
+
+
+:root, [data-theme='1'] {
+  --main-bg: hsl(222, 26%, 31%);
+  --toggle-bg: hsl(223, 31%, 20%);
+  --keypad-bg: hsl(223, 31%, 20%);
+  --screen-bg: hsl(224, 36%, 15%);
+  --key-func-bg: hsl(225, 21%, 49%);
+  --key-func-shadow: hsl(224, 28%, 35%);
+  --key-accent-bg: hsl(6, 63%, 50%);
+  --key-accent-shadow: hsl(6, 70%, 34%);
+  --key-num-bg: hsl(30, 25%, 89%);
+  --key-num-shadow: hsl(28, 16%, 65%);
+  --text-main: hsl(0, 0%, 100%);
+  --text-num: hsl(221, 14%, 31%);
+}
+
+[data-theme='2'] {
+  --main-bg: hsl(0, 0%, 90%);
+  --toggle-bg: hsl(0, 5%, 81%);
+  --keypad-bg: hsl(0, 5%, 81%);
+  --screen-bg: hsl(0, 0%, 93%);
+  --key-func-bg: hsl(185, 42%, 37%);
+  --key-func-shadow: hsl(185, 58%, 25%);
+  --key-accent-bg: hsl(25, 98%, 40%);
+  --key-accent-shadow: hsl(25, 99%, 27%);
+  --key-num-bg: hsl(45, 7%, 89%);
+  --key-num-shadow: hsl(35, 11%, 61%);
+  --text-main: hsl(60, 10%, 19%);
+  --text-num: hsl(60, 10%, 19%);
+}
+
+[data-theme='3'] {
+  --main-bg: hsl(268, 75%, 9%);
+  --toggle-bg: hsl(268, 71%, 12%);
+  --keypad-bg: hsl(268, 71%, 12%);
+  --screen-bg: hsl(268, 71%, 12%);
+  --key-func-bg: hsl(281, 89%, 26%);
+  --key-func-shadow: hsl(285, 91%, 52%);
+  --key-accent-bg: hsl(176, 100%, 44%);
+  --key-accent-shadow: hsl(177, 92%, 70%);
+  --key-num-bg: hsl(268, 47%, 21%);
+  --key-num-shadow: hsl(290, 70%, 36%);
+  --text-main: hsl(52, 100%, 62%);
+  --text-num: hsl(52, 100%, 62%);
+}
+
+body {
+  @apply bg-main-bg text-text-main transition-colors duration-300;
+  font-family: var(--font-spartan);
+}
